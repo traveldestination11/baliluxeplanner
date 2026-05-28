@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bali Luxe Planner - Premium Travel Companion</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .font-serif { font-family: 'Playfair Display', serif; }
+    body { font-family: 'Outfit', sans-serif; }
+    .hero-section { min-height: 75vh; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #F8F5EF; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 10px; }
+  </style>
+ </head>
+ <body class="h-full bg-[#F8F5EF] text-[#1D4D4F]">
+  <div id="app" class="w-full h-full flex flex-col overflow-auto">
+   
+   <!-- Navigation Bar -->
+   <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E8DDCF] shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <h1 onclick="switchView('home')" class="font-serif text-2xl font-bold cursor-pointer tracking-wider text-[#1D4D4F] hover:text-[#C9A96E] transition">
+      BALI LUXE PLANNER
+     </h1>
+     <div class="hidden lg:flex gap-8 text-sm font-medium">
+      <button onclick="switchView('home')" class="nav-link hover:text-[#C9A96E] transition py-2 border-b-2 border-transparent">Beranda</button>
+      <button onclick="switchView('explore')" class="nav-link hover:text-[#C9A96E] transition py-2 border-b-2 border-transparent">Eksplorasi</button>
+      <button onclick="switchView('planner')" class="nav-link hover:text-[#C9A96E] transition py-2 border-b-2 border-transparent">Rencana Perjalanan</button>
+      <button onclick="switchView('budget')" class="nav-link hover:text-[#C9A96E] transition py-2 border-b-2 border-transparent">Kalkulator Anggaran</button>
+      <button onclick="switchView('dashboard')" class="nav-link hover:text-[#C9A96E] transition py-2 border-b-2 border-transparent">Dashboard Anda</button>
+     </div>
+     <button onclick="switchView('planner')" class="hidden sm:block bg-[#1D4D4F] text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-[#2a6365] transition shadow-md">
+      Mulai Merencana
+     </button>
+     <button id="mobile-menu-btn" class="lg:hidden text-[#1D4D4F] focus:outline-none">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+     </button>
+    </div>
+   </nav>
+
+   <!-- Mobile Menu Drawer -->
+   <div id="mobile-menu" class="hidden fixed inset-0 z-[60] bg-[#1D4D4F] text-white flex flex-col items-center justify-center gap-6 text-xl transition-all duration-300">
+    <button id="mobile-close" class="absolute top-6 right-6 text-white/80 hover:text-white"><i data-lucide="x" class="w-8 h-8"></i></button> 
+    <button onclick="switchView('home'); toggleMobileMenu()" class="hover:text-[#C9A96E]">Beranda</button> 
+    <button onclick="switchView('explore'); toggleMobileMenu()" class="hover:text-[#C9A96E]">Eksplorasi</button> 
+    <button onclick="switchView('planner'); toggleMobileMenu()" class="hover:text-[#C9A96E]">Rencana Perjalanan</button> 
+    <button onclick="switchView('budget'); toggleMobileMenu()" class="hover:text-[#C9A96E]">Kalkulator Anggaran</button>
+    <button onclick="switchView('dashboard'); toggleMobileMenu()" class="hover:text-[#C9A96E]">Dashboard Anda</button>
+   </div>
+
+   <!-- MAIN VIEWS CONTAINER -->
+   <main class="flex-1">
+    
+    <!-- 1. HOME VIEW -->
+    <div id="view-home" class="view-section">
+     <!-- Hero -->
+     <section class="hero-section relative overflow-hidden flex items-center px-6 bg-gradient-to-br from-[#1D4D4F] to-[#0a2e30] py-20">
+      <div class="absolute inset-0 opacity-25 bg-[url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center"></div>
+      <div class="relative z-10 max-w-7xl mx-auto w-full text-white">
+       <div class="max-w-3xl">
+        <p class="uppercase tracking-[0.25em] text-[#C9A96E] mb-4 text-xs font-semibold">Luxury & Affordable Tropical Escape</p>
+        <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight">Rancang Liburan Bali Sempurna Anda</h1>
+        <p class="text-base md:text-xl text-white/85 mb-10 max-w-xl">Panduan premium untuk menyusun rencana perjalanan, reservasi hotel terbaik, rekomendasi kuliner, dan estimasi anggaran dalam satu platform pintar.</p>
+        <div class="flex gap-4 flex-wrap">
+         <button onclick="switchView('planner')" class="bg-[#C9A96E] px-8 py-4 rounded-full text-white hover:bg-[#b8944f] transition font-medium shadow-lg">Mulai Rencana Perjalanan</button> 
+         <button onclick="switchView('explore')" class="border border-white/40 px-8 py-4 rounded-full hover:bg-white/10 transition text-white">Jelajahi Destinasi Bali</button>
+        </div>
+       </div>
+      </div>
+     </section>
+
+     <!-- Highlights Feature Section -->
+     <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-10">
+      <div class="bg-white p-8 rounded-[24px] shadow-sm border border-[#E8DDCF]/60">
+       <div class="w-12 h-12 rounded-full bg-[#F8F5EF] flex items-center justify-center text-[#C9A96E] mb-6">
+        <i data-lucide="hotel" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-3">Akomodasi Terkurasi</h3>
+       <p class="text-sm text-[#1D4D4F]/70 leading-relaxed mb-4">Dari resort ultra-mewah bintang lima hingga penginapan estetis dengan harga terjangkau yang ramah di kantong.</p>
+       <button onclick="switchExploreTab('hotels')" class="text-sm font-semibold text-[#C9A96E] hover:underline flex items-center gap-1">Lihat Hotel <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+      <div class="bg-white p-8 rounded-[24px] shadow-sm border border-[#E8DDCF]/60">
+       <div class="w-12 h-12 rounded-full bg-[#F8F5EF] flex items-center justify-center text-[#C9A96E] mb-6">
+        <i data-lucide="utensils" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-3">Kuliner & Restoran</h3>
+       <p class="text-sm text-[#1D4D4F]/70 leading-relaxed mb-4">Rekomendasi fine dining romantis, beach club ikonik, cafe hits, hingga kuliner lokal autentik terbaik di Bali.</p>
+       <button onclick="switchExploreTab('restaurants')" class="text-sm font-semibold text-[#C9A96E] hover:underline flex items-center gap-1">Lihat Restoran <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+      <div class="bg-white p-8 rounded-[24px] shadow-sm border border-[#E8DDCF]/60">
+       <div class="w-12 h-12 rounded-full bg-[#F8F5EF] flex items-center justify-center text-[#C9A96E] mb-6">
+        <i data-lucide="compass" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-3">Aktivitas & Atraksi</h3>
+       <p class="text-sm text-[#1D4D4F]/70 leading-relaxed mb-4">Jelajahi keindahan pura suci, air terjun tersembunyi, spa relaksasi, pantai pasir putih, hingga petualangan alam seru.</p>
+       <button onclick="switchExploreTab('attractions')" class="text-sm font-semibold text-[#C9A96E] hover:underline flex items-center gap-1">Lihat Atraksi <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+     </section>
+    </div>
+
+    <!-- 2. EXPLORE VIEW (DIRECTORY) -->
+    <div id="view-explore" class="view-section hidden max-w-7xl mx-auto px-6 py-12">
+     <div class="mb-10 text-center md:text-left">
+      <p class="text-[#C9A96E] uppercase tracking-widest text-xs font-bold mb-2">Katalog Destinasi Lengkap</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6">Eksplorasi Layanan & Lokasi Bali</h2>
+      
+      <!-- Directory Subtabs -->
+      <div class="inline-flex bg-white p-1.5 border border-[#E8DDCF] rounded-full shadow-inner justify-center flex-wrap gap-1">
+       <button id="tab-btn-hotels" onclick="switchExploreTab('hotels')" class="px-6 py-2 rounded-full text-sm font-medium transition duration-200">🏨 Hotel & Penginapan</button>
+       <button id="tab-btn-restaurants" onclick="switchExploreTab('restaurants')" class="px-6 py-2 rounded-full text-sm font-medium transition duration-200">🍽️ Kuliner & Cafe</button>
+       <button id="tab-btn-attractions" onclick="switchExploreTab('attractions')" class="px-6 py-2 rounded-full text-sm font-medium transition duration-200">🛕 Wisata & Aktivitas</button>
+      </div>
+     </div>
+
+     <!-- Dynamic Directory Grid Content -->
+     <div id="explore-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Injected via JavaScript -->
+     </div>
+    </div>
+
+    <!-- 3. PLANNER FORM & RESULTS VIEW -->
+    <div id="view-planner" class="view-section hidden py-16 px-6 bg-[#E8DDCF]/30">
+     <div class="max-w-4xl mx-auto bg-white rounded-[32px] p-8 md:p-12 shadow-xl border border-[#E8DDCF]/50">
+      <div class="text-center mb-10">
+       <div class="w-12 h-12 bg-[#1D4D4F] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="sparkles" class="w-6 h-6"></i>
+       </div>
+       <h2 class="font-serif text-3xl md:text-4xl font-bold text-[#1D4D4F] mb-2">Smart Itinerary Generator</h2>
+       <p class="text-sm text-[#1D4D4F]/60 max-w-md mx-auto">Rancang agenda harian otomatis yang dipersonalisasi sesuai budget dan durasi liburan Anda di Bali.</p>
+      </div>
+
+      <form id="planner-form" onsubmit="generateItinerary(event)" class="grid md:grid-cols-2 gap-6">
+       <div>
+        <label class="text-xs font-semibold uppercase tracking-wider text-[#1D4D4F]/80 block mb-2">Kota Asal (Departure)</label>
+        <input id="form-city" type="text" placeholder="Contoh: Jakarta, Singapore" required class="w-full bg-[#F8F5EF]/60 border border-[#E8DDCF] px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A96E] text-sm">
+       </div>
+       <div>
+        <label class="text-xs font-semibold uppercase tracking-wider text-[#1D4D4F]/80 block mb-2">Jumlah Wisatawan</label>
+        <select id="form-travelers" class="w-full bg-[#F8F5EF]/60 border border-[#E8DDCF] px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A96E] text-sm">
+         <option value="1">1 Orang Solo Traveler</option>
+         <option value="2" selected>2 Orang (Pasangan/Teman)</option>
+         <option value="3">3 Orang</option>
+         <option value="4">4+ Orang (Rombongan Keluarga)</option>
+        </select>
+       </div>
+       <div>
+        <label class="text-xs font-semibold uppercase tracking-wider text-[#1D4D4F]/80 block mb-2">Tanggal Mulai (Check In)</label>
+        <input id="form-date-start" type="date" required class="w-full bg-[#F8F5EF]/60 border border-[#E8DDCF] px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A96E] text-sm">
+       </div>
+       <div>
+        <label class="text-xs font-semibold uppercase tracking-wider text-[#1D4D4F]/80 block mb-2">Tanggal Selesai (Check Out)</label>
+        <input id="form-date-end" type="date" required class="w-full bg-[#F8F5EF]/60 border border-[#E8DDCF] px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A96E] text-sm">
+       </div>
+       <div class="md:col-span-2">
+        <label class="text-xs font-semibold uppercase tracking-wider text-[#1D4D4F]/80 block mb-2">Kategori Skala Anggaran Trip</label>
+        <div class="grid grid-cols-3 gap-3">
+         <label class="border border-[#E8DDCF] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-[#F8F5EF] transition text-center bg-white">
+          <input type="radio" name="budget-tier" value="budget" class="mb-2 accent-[#1D4D4F]">
+          <span class="text-sm font-bold block text-[#1D4D4F]">Backpacker / Budget</span>
+          <span class="text-xs text-[#1D4D4F]/50"><$1,000</span>
+         </label>
+         <label class="border border-[#C9A96E] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-[#F8F5EF] transition text-center bg-white ring-1 ring-[#C9A96E]">
+          <input type="radio" name="budget-tier" value="premium" checked class="mb-2 accent-[#1D4D4F]">
+          <span class="text-sm font-bold block text-[#1D4D4F]">Mid-Range / Premium</span>
+          <span class="text-xs text-[#1D4D4F]/50">$1,000 - $3,000</span>
+         </label>
+         <label class="border border-[#E8DDCF] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-[#F8F5EF] transition text-center bg-white">
+          <input type="radio" name="budget-tier" value="luxury" class="mb-2 accent-[#1D4D4F]">
+          <span class="text-sm font-bold block text-[#1D4D4F]">Ultra Luxury</span>
+          <span class="text-xs text-[#1D4D4F]/50">$3,000+</span>
+         </label>
+        </div>
+       </div>
+       <div class="md:col-span-2 mt-4">
+        <button type="submit" class="w-full bg-[#1D4D4F] text-white py-4 rounded-xl font-medium hover:bg-[#2a6365] transition text-base shadow-md flex items-center justify-center gap-2">
+         <i data-lucide="sliders" class="w-5 h-5"></i> Susun Rencana Perjalanan Otomatis
+        </button>
+       </div>
+      </form>
+
+      <!-- Dynamic Itinerary Result Container -->
+      <div id="planner-result" class="hidden mt-10 p-6 md:p-8 bg-[#F8F5EF] rounded-2xl border border-[#E8DDCF]">
+       <!-- Result dynamically injected -->
+      </div>
+     </div>
+    </div>
+
+    <!-- 4. BUDGET CALCULATOR VIEW -->
+    <div id="view-budget" class="view-section hidden max-w-5xl mx-auto px-6 py-12">
+     <div class="text-center mb-10">
+      <p class="text-[#C9A96E] uppercase tracking-widest text-xs font-bold mb-2">Perencanaan Keuangan Finansial</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold mb-3">Estimator Anggaran Liburan Bali</h2>
+      <p class="text-sm text-[#1D4D4F]/60 max-w-md mx-auto">Sesuaikan variabel durasi dan standar pengeluaran harian Anda untuk mendapatkan akumulasi kalkulasi total biaya riil.</p>
+     </div>
+
+     <div class="bg-white rounded-3xl p-8 shadow-sm border border-[#E8DDCF]/60 grid md:grid-cols-4 gap-6 items-end">
+      <div>
+       <label class="text-xs font-bold text-[#1D4D4F]/70 block mb-2">Jumlah Malam</label>
+       <input id="calc-nights" type="number" value="5" min="1" max="60" class="w-full border border-[#E8DDCF] bg-[#F8F5EF]/40 p-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#C9A96E]">
+      </div>
+      <div>
+       <label class="text-xs font-bold text-[#1D4D4F]/70 block mb-2">Standar Biaya Hotel / Malam</label>
+       <select id="calc-hotel" class="w-full border border-[#E8DDCF] bg-[#F8F5EF]/40 p-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#C9A96E]">
+        <option value="45">Opsi Budget Murah ($45)</option>
+        <option value="90">Opsi Mid-Range Terjangkau ($90)</option>
+        <option value="450">Premium Luxury Resort ($450)</option>
+        <option value="850" selected>Ultra-Luxury Tier VIP ($850)</option>
+       </select>
+      </div>
+      <div>
+       <label class="text-xs font-bold text-[#1D4D4F]/70 block mb-2">Biaya Kuliner / Hari</label>
+       <select id="calc-dining" class="w-full border border-[#E8DDCF] bg-[#F8F5EF]/40 p-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#C9A96E]">
+        <option value="25">Makanan Lokal & Warung ($25)</option>
+        <option value="75" selected>Cafe Menengah & Resto Kasual ($75)</option>
+        <option value="200">Fine Dining & Bar Eksklusif ($200)</option>
+       </select>
+      </div>
+      <div>
+       <label class="text-xs font-bold text-[#1D4D4F]/70 block mb-2">Aktivitas Wisata / Hari</label>
+       <select id="calc-activities" class="w-full border border-[#E8DDCF] bg-[#F8F5EF]/40 p-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#C9A96E]">
+        <option value="20">Wisata Alam Mandiri ($20)</option>
+        <option value="60" selected>Tur Terpandu Standar ($60)</option>
+        <option value="150">Tur Helikopter / VIP Private Cruise ($150)</option>
+       </select>
+      </div>
+      <div class="md:col-span-4 mt-2">
+       <button onclick="calculateLiveBudget()" class="bg-[#C9A96E] text-white px-8 py-3.5 rounded-xl hover:bg-[#b8944f] transition font-medium text-sm shadow-md flex items-center justify-center gap-2 w-full sm:w-auto">
+        <i data-lucide="calculator" class="w-4 h-4"></i> Hitung Estimasi Finansial
+       </button>
+      </div>
+     </div>
+
+     <!-- Budget Result Cards Container -->
+     <div id="budget-result-box" class="mt-8 hidden animate-fade-in">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+       <div class="bg-white p-5 rounded-2xl border border-[#E8DDCF] text-center shadow-sm">
+        <p class="text-xs font-semibold text-[#1D4D4F]/50 uppercase tracking-wider mb-1">Total Hotel</p>
+        <p id="res-hotel" class="font-serif text-2xl font-bold text-[#1D4D4F]">$0</p>
+       </div>
+       <div class="bg-white p-5 rounded-2xl border border-[#E8DDCF] text-center shadow-sm">
+        <p class="text-xs font-semibold text-[#1D4D4F]/50 uppercase tracking-wider mb-1">Total Kuliner</p>
+        <p id="res-dining" class="font-serif text-2xl font-bold text-[#1D4D4F]">$0</p>
+       </div>
+       <div class="bg-white p-5 rounded-2xl border border-[#E8DDCF] text-center shadow-sm">
+        <p class="text-xs font-semibold text-[#1D4D4F]/50 uppercase tracking-wider mb-1">Total Aktivitas</p>
+        <p id="res-activities" class="font-serif text-2xl font-bold text-[#1D4D4F]">$0</p>
+       </div>
+       <div class="bg-[#1D4D4F] p-5 rounded-2xl text-center shadow-md text-white">
+        <p class="text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">Akumulasi Total</p>
+        <p id="res-total" class="font-serif text-2xl font-bold text-[#C9A96E]">$0</p>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <!-- 5. USER DASHBOARD VIEW -->
+    <div id="view-dashboard" class="view-section hidden max-w-7xl mx-auto px-6 py-12">
+     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-[#E8DDCF] pb-6">
+      <div>
+       <h2 class="font-serif text-3xl font-bold text-[#1D4D4F]">Dashboard Keanggotaan Premium</h2>
+       <p class="text-sm text-[#1D4D4F]/60">Kelola dan tinjau seluruh arsip rencana perjalanan aktif Anda.</p>
+      </div>
+      <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-[#E8DDCF]">
+       <div class="w-8 h-8 rounded-full bg-[#C9A96E] text-white flex items-center justify-center font-bold text-sm">U</div>
+       <div>
+        <p class="text-xs font-bold leading-none">User Premium Member</p>
+        <p class="text-[10px] text-green-600 font-medium">Akun Aktif Pro</p>
+       </div>
+      </div>
+     </div>
+
+     <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Left side info cards -->
+      <div class="space-y-6">
+       <div class="bg-white p-6 rounded-2xl border border-[#E8DDCF]">
+        <h3 class="font-serif text-lg font-bold mb-3">Ringkasan Profil Perjalanan</h3>
+        <ul class="space-y-3 text-sm">
+         <li class="flex justify-between border-b border-[#F8F5EF] pb-2"><span class="text-[#1D4D4F]/60">Status Keanggotaan</span> <span class="font-semibold text-amber-600">Pro Executive</span></li>
+         <li class="flex justify-between border-b border-[#F8F5EF] pb-2"><span class="text-[#1D4D4F]/60">Destinasi Tersimpan</span> <span class="font-semibold">Bali, Indonesia</span></li>
+         <li class="flex justify-between border-b border-[#F8F5EF] pb-2"><span class="text-[#1D4D4F]/60">Kupon Diskon Traveloka</span> <span class="font-semibold text-green-600">3 Kupon Aktif</span></li>
+        </ul>
+       </div>
+
+       <div class="bg-gradient-to-br from-[#1D4D4F] to-[#2a6365] p-6 rounded-2xl text-white shadow-sm">
+        <h3 class="font-serif text-lg font-bold text-[#C9A96E] mb-2">Butuh Bantuan Personal?</h3>
+        <p class="text-xs text-white/80 leading-relaxed mb-4">Dapatkan layanan konsultasi eksklusif 24/7 bersama konsultan travel lokal profesional kami untuk kustomisasi rute tanpa hambatan.</p>
+        <button onclick="alert('Layanan asisten pribadi VIP sedang mempersiapkan koneksi langsung Anda ke tim representatif kami.')" class="w-full bg-[#C9A96E] text-white text-xs font-bold py-2.5 rounded-lg hover:bg-[#b8944f] transition">Hubungi Asisten Lokal Bali (VIP)</button>
+       </div>
+      </div>
+
+      <!-- Main active trip component -->
+      <div class="lg:col-span-2 bg-white p-6 md:p-8 rounded-2xl border border-[#E8DDCF] shadow-sm">
+       <div class="flex justify-between items-center mb-6">
+        <h3 class="font-serif text-xl font-bold flex items-center gap-2"><i data-lucide="calendar" class="text-[#C9A96E]"></i> Rencana Perjalanan Aktif Terkini</h3>
+        <span class="text-xs bg-[#F8F5EF] px-3 py-1 rounded-full text-[#1D4D4F] font-medium border border-[#E8DDCF]">Belum Terlaksana</span>
+       </div>
+
+       <div id="dashboard-itinerary-preview" class="space-y-4 text-sm text-[#1D4D4F]/80">
+        <p class="text-[#1D4D4F]/60 italic">Anda belum memformulasikan atau mengaktifkan rencana perjalanan kustom. Gunakan fitur "Rencana Perjalanan" untuk memicu modul cerdas kami.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+
+   </main>
+
+   <!-- Premium Luxury Footer Section -->
+   <footer class="bg-[#1D4D4F] text-white py-12 px-6 border-t border-[#E8DDCF]/10 mt-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+     <div>
+      <h3 class="font-serif text-xl font-bold tracking-wider mb-4 text-[#C9A96E]">BALI LUXE PLANNER</h3>
+      <p class="text-white/60 text-sm leading-relaxed">Asisten digital terintegrasi untuk menyusun perjalanan eksklusif dan terjangkau di Bali. Dilengkapi koneksi peta interaktif dan kemudahan akses booking online secara instan.</p>
+     </div>
+     <div>
+      <h4 class="font-medium text-sm text-[#C9A96E] uppercase tracking-wider mb-4">Navigasi Peta Layanan</h4>
+      <div class="flex flex-col gap-2.5 text-sm text-white/70">
+       <button onclick="switchView('home')" class="text-left hover:text-[#C9A96E] transition">Beranda Utama</button>
+       <button onclick="switchView('explore')" class="text-left hover:text-[#C9A96E] transition">Katalog Hotel, Resto & Wisata</button>
+       <button onclick="switchView('planner')" class="text-left hover:text-[#C9A96E] transition">Penyusun Itinerary Cerdas</button>
+       <button onclick="switchView('budget')" class="text-left hover:text-[#C9A96E] transition">Kalkulator Anggaran Finansial</button>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-medium text-sm text-[#C9A96E] uppercase tracking-wider mb-4">Hubungi Korespondensi</h4>
+      <p class="text-sm text-white/70 mb-2">Email: concierge@baliluxeplanner.com</p>
+      <p class="text-xs text-white/40 mt-6">&copy; 2026 Bali Luxe Planner. All Rights Reserved. Hak Cipta Dilindungi.</p>
+     </div>
+    </div>
+   </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT SYSTEM LOGIC -->
+  <script>
+    // --- DATABASE MOCK DATA COMPREHENSIVE ---
+    const HOTELS = [
+      { id: 1, name: 'Aman Villas Bali', area: 'Nusa Dua', price: 980, rating: '4.9', type: 'luxury', description: 'Villa pribadi ultra-mewah dengan pemandangan samudera Hindia yang spektakuler.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aman+Villas+Bali+Nusa+Dua', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Aman+Villas+Bali' },
+      { id: 2, name: 'The Ubud Sanctuary', area: 'Ubud', price: 620, rating: '4.8', type: 'luxury', description: 'Resort bernuansa hutan tropis yang tenang, fokus pada kesehatan fisik dan mental.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Ubud+Sanctuary+Bali', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=The+Ubud+Sanctuary' },
+      { id: 3, name: 'Ocean Luxe Uluwatu', area: 'Uluwatu', price: 790, rating: '4.9', type: 'luxury', description: 'Resort tebing ikonik dengan kolam renang infinity menghadap matahari terbenam.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ocean+Luxe+Resort+Uluwatu', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Ocean+Luxe+Uluwatu' },
+      { id: 4, name: 'Seminyak Coastal Suites', area: 'Seminyak', price: 450, rating: '4.7', type: 'premium', description: 'Akomodasi tepi pantai modern yang strategis di pusat kuliner premium Seminyak.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Seminyak+Coastal+Suites+Bali', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Seminyak+Coastal+Suites' },
+      { id: 5, name: 'Seminyak Oasis Inn', area: 'Seminyak', price: 90, rating: '4.4', type: 'budget', description: 'Hotel kelas menengah yang strategis dengan kamar nyaman, asri dan kolam renang bersama.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Seminyak+Oasis+Inn+Bali', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Seminyak+Oasis+Inn' },
+      { id: 6, name: 'Ubud Tropical Garden Stay', area: 'Ubud', price: 65, rating: '4.3', type: 'budget', description: 'Penginapan budget bernuansa tradisional Bali yang dikelilingi taman hijau subur.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ubud+Tropical+Garden+Stay+Bali', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Ubud+Tropical+Garden' },
+      { id: 7, name: 'Kuta Beach Stay & Hostel', area: 'Kuta', price: 45, rating: '4.1', type: 'budget', description: 'Penginapan ekonomis yang bersih dan nyaman, dekat pantai bagi pencinta selancar.', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kuta+Beach+Stay+Hostel+Bali', bookingUrl: 'https://www.traveloka.com/en-id/hotel/search?q=Kuta+Beach+Stay' }
+    ];
+
+    const RESTAURANTS = [
+      { id: 1, name: 'Locavore Restaurant', category: 'Fine Dining / Gastronomy', area: 'Ubud', icon: '🍽️', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Locavore+Restaurant+Ubud' },
+      { id: 2, name: 'Sundara Beach Club', category: 'Sunset Beach Lounge', area: 'Jimbaran', icon: '🏖️', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sundara+Beach+Club+Jimbaran' },
+      { id: 3, name: 'Merah Putih Restaurant', category: 'Indonesian Fine Dining', area: 'Seminyak', icon: '🥘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Merah+Putih+Restaurant+Seminyak' },
+      { id: 4, name: 'Revolver Espresso', category: 'Premium Coffee & Cafe', area: 'Seminyak', icon: '☕', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Revolver+Espresso+Seminyak' },
+      { id: 5, name: 'El Kabron Bali', category: 'Cliff Sunset Lounge', area: 'Uluwatu', icon: '🌅', mapUrl: 'https://www.google.com/maps/search/?api=1&query=El+Kabron+Bali+Uluwatu' },
+      { id: 6, name: 'Kubu at Mandapa', category: 'Romantic Riverside Dining', area: 'Ubud', icon: '🕯️', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kubu+at+Mandapa+Ubud' }
+    ];
+
+    const ATTRACTIONS = [
+      { id: 1, name: 'Pura Luhur Uluwatu', type: 'Wisata Budaya & Seni Kecak', icon: '🛕', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pura+Luhur+Uluwatu+Bali' },
+      { id: 2, name: 'Sawah Terasering Tegallalang', type: 'Keindahan Alam & Foto Klasik', icon: '🌾', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sawah+Terasering+Tegallalang+Ubud' },
+      { id: 3, name: 'Air Terjun Sekumpul', type: 'Petualangan & Alam Liar', icon: '💧', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Air+Terjun+Sekumpul+Bali' },
+      { id: 4, name: 'Sacred Monkey Forest Sanctuary', type: 'Konservasi Fauna & Hutan', icon: '🐒', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sacred+Monkey+Forest+Sanctuary+Ubud' },
+      { id: 5, name: 'Ekskursi Pulau Nusa Penida', type: 'Eksplorasi Pantai & Laut', icon: '🚤', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nusa+Penida+Island+Bali' },
+      { id: 6, name: 'Spa Tradisional Balinese Wellness', type: 'Kesehatan & Relaksasi Penuh', icon: '🧘', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Best+Spa+Wellness+Center+Bali' }
+    ];
+
+    // --- VIEW SYSTEM SWITCHING ---
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(section => section.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      
+      // Highlight active nav links if matching
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-[#C9A96E]', 'border-[#C9A96E]');
+      });
+      
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- DIRECTORY TAB RENDERING SYSTEM ---
+    let currentExploreTab = 'hotels';
+    
+    function switchExploreTab(tab) {
+      currentExploreTab = tab;
+      switchView('explore');
+      
+      // Style active subtab buttons
+      ['hotels', 'restaurants', 'attractions'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if(t === tab) {
+          btn.classList.add('bg-[#1D4D4F]', 'text-white', 'shadow-md');
+          btn.classList.remove('text-[#1D4D4F]', 'hover:bg-gray-100');
+        } else {
+          btn.classList.remove('bg-[#1D4D4F]', 'text-white', 'shadow-md');
+          btn.classList.add('text-[#1D4D4F]', 'hover:bg-gray-100');
+        }
+      });
+      
+      renderDirectoryGrid();
+    }
+
+    function renderDirectoryGrid() {
+      const grid = document.getElementById('explore-grid');
+      grid.innerHTML = '';
+
+      if (currentExploreTab === 'hotels') {
+        HOTELS.forEach(hotel => {
+          grid.innerHTML += `
+            <div class="bg-white rounded-[24px] overflow-hidden shadow-sm border border-[#E8DDCF]/70 flex flex-col group justify-between">
+              <div class="h-56 relative overflow-hidden bg-gray-100">
+                <div class="absolute inset-0 bg-[#1D4D4F]/10 z-10"></div>
+                <div class="w-full h-full bg-[#1D4D4F] flex items-center justify-center text-5xl">🏢</div>
+                <span class="absolute top-4 right-4 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm z-20">
+                  ⭐ ${hotel.rating}
+                </span>
+                <span class="absolute bottom-4 left-4 text-xs bg-[#1D4D4F] text-white px-3 py-1 rounded-full font-medium z-20 uppercase tracking-wider">
+                  ${hotel.type}
+                </span>
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center gap-1.5 text-[#C9A96E] text-xs font-semibold uppercase tracking-wider mb-2">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${hotel.area}
+                </div>
+                <h4 class="font-serif text-xl font-bold text-[#1D4D4F] mb-2">${hotel.name}</h4>
+                <p class="text-xs text-[#1D4D4F]/70 mb-5 leading-relaxed flex-1">${hotel.description}</p>
+                
+                <div class="border-t border-[#E8DDCF] pt-4 mt-auto flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] text-[#1D4D4F]/50 block uppercase tracking-wider">Harga/Malam</span>
+                    <span class="text-lg font-bold text-[#1D4D4F]">$${hotel.price}</span>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <a href="${hotel.mapUrl}" target="_blank" class="bg-[#F8F5EF] hover:bg-[#E8DDCF] text-[#1D4D4F] px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1 border border-[#E8DDCF] transition">
+                      Maps
+                    </a>
+                    <a href="${hotel.bookingUrl}" target="_blank" class="bg-[#C9A96E] hover:bg-[#b8944f] text-white px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1 transition">
+                      Traveloka
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      } else if (currentExploreTab === 'restaurants') {
+        RESTAURANTS.forEach(rest => {
+          grid.innerHTML += `
+            <div class="bg-white rounded-[24px] p-6 border border-[#E8DDCF]/70 flex items-center gap-5 shadow-sm hover:shadow-md transition">
+              <div class="w-16 h-16 bg-[#F8F5EF] rounded-xl flex items-center justify-center text-3xl shadow-inner">
+                ${rest.icon}
+              </div>
+              <div class="flex-1">
+                <h4 class="font-serif text-lg font-bold text-[#1D4D4F]">${rest.name}</h4>
+                <p class="text-xs text-[#1D4D4F]/50 mb-2">${rest.category}</p>
+                <div class="flex items-center gap-3">
+                  <span class="text-[10px] bg-[#E8DDCF]/40 text-[#1D4D4F] font-semibold px-2 py-0.5 rounded flex items-center gap-0.5">
+                    📍 ${rest.area}
+                  </span>
+                  <a href="${rest.mapUrl}" target="_blank" class="text-xs text-[#C9A96E] font-bold hover:underline flex items-center gap-0.5">
+                    Buka Maps &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      } else if (currentExploreTab === 'attractions') {
+        ATTRACTIONS.forEach(attr => {
+          grid.innerHTML += `
+            <div class="bg-white rounded-[24px] p-6 border border-[#E8DDCF]/70 text-center flex flex-col items-center shadow-sm hover:shadow-md transition">
+              <div class="w-16 h-16 bg-gradient-to-br from-[#1D4D4F] to-[#2a6365] text-white flex items-center justify-center text-3xl rounded-full mb-4 shadow-sm">
+                ${attr.icon}
+              </div>
+              <h4 class="font-serif text-lg font-bold text-[#1D4D4F] mb-1">${attr.name}</h4>
+              <p class="text-xs text-[#C9A96E] uppercase tracking-widest font-semibold mb-4 text-[10px]">${attr.type}</p>
+              <a href="${attr.mapUrl}" target="_blank" class="mt-auto inline-flex items-center gap-1.5 bg-[#F8F5EF] hover:bg-[#E8DDCF] border border-[#E8DDCF] text-[#1D4D4F] text-xs px-4 py-2 rounded-xl font-medium transition w-full justify-center">
+                Buka Lokasi di Maps
+              </a>
+            </div>
+          `;
+        });
+      }
+      lucide.createIcons();
+    }
+
+    // --- ITINERARY SMART GENERATOR ---
+    function generateItinerary(e) {
+      e.preventDefault();
+      const city = document.getElementById('form-city').value;
+      const travelers = document.getElementById('form-travelers').value;
+      const start = new Date(document.getElementById('form-date-start').value);
+      const end = new Date(document.getElementById('form-date-end').value);
+      
+      const diffTime = Math.abs(end - start);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+      const budgetTier = document.querySelector('input[name="budget-tier"]:checked').value;
+
+      let selectedHotel = HOTELS.find(h => h.type === budgetTier) || HOTELS[4]; 
+
+      const resultBox = document.getElementById('planner-result');
+      resultBox.classList.remove('hidden');
+
+      let itineraryHtml = `
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[#E8DDCF] pb-4 mb-6 gap-3">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-[#1D4D4F]">📋 Konfigurasi Liburan Anda Selesai</h3>
+            <p class="text-xs text-[#1D4D4F]/60">Durasi Perjalanan: <span class="font-bold">${diffDays} Hari</span> | Skala Budget: <span class="uppercase font-bold text-[#C9A96E]">${budgetTier}</span></p>
+          </div>
+          <button type="button" onclick="activateTripDashboard()" class="bg-[#1D4D4F] text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-[#2a6365] transition">Simpan ke Dashboard</button>
+        </div>
+        
+        <div class="mb-6 p-4 bg-white rounded-xl border border-[#E8DDCF] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-[#C9A96E]">Akomodasi Rekomendasi</span>
+            <h4 class="text-base font-bold text-[#1D4D4F]">${selectedHotel.name} (${selectedHotel.area})</h4>
+          </div>
+          <div class="flex gap-2">
+            <a href="${selectedHotel.mapUrl}" target="_blank" class="px-3 py-1.5 bg-[#F8F5EF] border border-[#E8DDCF] rounded-lg text-xs font-medium">Buka Maps</a>
+            <a href="${selectedHotel.bookingUrl}" target="_blank" class="px-3 py-1.5 bg-[#C9A96E] text-white rounded-lg text-xs font-medium">Pesan Kamar</a>
+          </div>
+        </div>
+
+        <h4 class="font-semibold text-sm text-[#1D4D4F] mb-3 uppercase tracking-wider">Agenda Rencana Harian:</h4>
+        <div class="space-y-4">
+      `;
+
+      for(let i = 1; i <= Math.min(diffDays, 5); i++) {
+        let activity = "";
+        let dinner = "";
+        if(i === 1) { activity = "Tiba di Bandara Ngurah Rai, penjemputan private armada, check-in hotel & istirahat."; dinner = "Makan malam santai dekat area penginapan."; }
+        else if(i === 2) { activity = `Tur Eksklusif ke ${ATTRACTIONS[1].name} & menjelajahi keindahan alam asri.`; dinner = `Makan malam romantis di ${RESTAURANTS[0].name}.`; }
+        else if(i === 3) { activity = `Mengunjungi situs budaya agung ${ATTRACTIONS[0].name} menyaksikan pertunjukan seni tari Kecak Sunset.`; dinner = `Menikmati seafood segar di ${RESTAURANTS[1].name}.`; }
+        else if(i === 4) { activity = `Sesi rileksasi pemulihan stamina di ${ATTRACTIONS[5].name}.`; dinner = `Hangout santai menikmati nuansa malam di ${RESTAURANTS[3].name}.`; }
+        else { activity = "Sesi belanja cinderamata khas lokal, packing barang bawaan pribadi, bersiap menuju bandara."; dinner = "Leisure time mandiri."; }
+
+        itineraryHtml += `
+          <div class="bg-white p-4 rounded-xl border border-[#E8DDCF] shadow-inner">
+            <h5 class="font-bold text-xs uppercase tracking-widest text-[#C9A96E] mb-1.5">Hari ${i}</h5>
+            <p class="text-sm font-medium mb-1"><span class="opacity-50">☀️ Siang:</span> ${activity}</p>
+            <p class="text-sm font-medium text-[#1D4D4F]/80"><span class="opacity-50">🌙 Malam:</span> ${dinner}</p>
+          </div>
+        `;
+      }
+
+      if(diffDays > 5) {
+        itineraryHtml += `
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-xs text-amber-800 italic">
+            Agenda harian disederhanakan hingga Hari ke-5. Untuk pengelolaan kalender penuh berdurasi panjang, aktifkan integrasi akun Pro Anda.
+          </div>
+        `;
+      }
+
+      itineraryHtml += `</div>`;
+      resultBox.innerHTML = itineraryHtml;
+      
+      // Store temporary values for dashboard copy
+      window.latestGeneratedItinerary = itineraryHtml;
+      
+      // Auto scroll to result smooth
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function activateTripDashboard() {
+      if(window.latestGeneratedItinerary) {
+        document.getElementById('dashboard-itinerary-preview').innerHTML = window.latestGeneratedItinerary;
+        alert('Rencana berhasil disimpan secara lokal! Silakan tinjau tab Dashboard Anda.');
+        switchView('dashboard');
+      } else {
+        alert('Harap buat rencana perjalanan terlebih dahulu.');
+      }
+    }
+
+    // --- FINANCIAL BUDGET CALCULATOR LOGIC ---
+    function calculateLiveBudget() {
+      const nights = parseInt(document.getElementById('calc-nights').value) || 1;
+      const hotelRate = parseFloat(document.getElementById('calc-hotel').value);
+      const diningRate = parseFloat(document.getElementById('calc-dining').value);
+      const activitiesRate = parseFloat(document.getElementById('calc-activities').value);
+
+      const totalHotel = nights * hotelRate;
+      const totalDining = nights * diningRate;
+      const totalActivities = nights * activitiesRate;
+      const grandTotal = totalHotel + totalDining + totalActivities;
+
+      document.getElementById('res-hotel').textContent = '$' + totalHotel.toLocaleString();
+      document.getElementById('res-dining').textContent = '$' + totalDining.toLocaleString();
+      document.getElementById('res-activities').textContent = '$' + totalActivities.toLocaleString();
+      document.getElementById('res-total').textContent = '$' + grandTotal.toLocaleString();
+
+      document.getElementById('budget-result-box').classList.remove('hidden');
+    }
+
+    // --- MOBILE DRAWER NAVIGATION MENU ---
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', toggleMobileMenu);
+    closeBtn.addEventListener('click', toggleMobileMenu);
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    // --- INITIAL INITIALIZATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      switchExploreTab('hotels'); // Draw initial catalog grid setup
+    });
+  </script>
+ </body>
+</html>
